@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/notes-app/favicon.svg" />
+    <link rel="apple-touch-icon" href="/notes-app/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0d12" />
+    <meta
+      name="description"
+      content="App de notas con TypeScript + SQLite (WebAssembly) ejecutándose 100% en el navegador, sin backend."
+    />
+    <title>Notes App</title>
+  </head>
+  <body>
+    <!-- Pantalla de arranque mientras carga SQLite WASM -->
+    <div id="boot">
+      <div class="boot-card">
+        <div class="boot-spinner" aria-hidden="true"></div>
+        <p id="boot-status">Inicializando SQLite…</p>
+      </div>
+    </div>
+
+    <div id="app" hidden>
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">◆</span>
+          <h1>Notes</h1>
+          <span class="brand-badge">SQLite&nbsp;·&nbsp;WASM</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-new" class="btn btn-primary" type="button" title="Nueva nota (Ctrl/⌘ + N)">
+            + Nueva
+          </button>
+          <button id="btn-export" class="btn" type="button" title="Exportar base de datos .sqlite3">
+            Exportar
+          </button>
+          <label class="btn" title="Importar base de datos .sqlite3">
+            Importar
+            <input id="input-import" type="file" accept=".sqlite3,.sqlite,.db" hidden />
+          </label>
+          <button id="btn-theme" class="btn btn-icon" type="button" title="Cambiar tema">
+            <span class="theme-icon">☀</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="search"
+              class="search"
+              type="search"
+              placeholder="Buscar notas…"
+              autocomplete="off"
+            />
+          </div>
+          <div class="list-toolbar">
+            <select id="sort" class="sort" title="Ordenar">
+              <option value="updated">Actualizadas</option>
+              <option value="created">Creadas</option>
+              <option value="title">Título (A–Z)</option>
+              <option value="favorite">Favoritas primero</option>
+            </select>
+            <span id="count" class="count">0</span>
+          </div>
+          <ul id="note-list" class="note-list"></ul>
+        </aside>
+
+        <main class="editor">
+          <form id="note-form" class="note-form" autocomplete="off">
+            <div class="editor-head">
+              <span id="editor-mode" class="editor-mode">Nueva nota</span>
+              <button
+                id="btn-fav"
+                class="btn btn-icon fav-toggle"
+                type="button"
+                title="Marcar como favorita"
+                aria-pressed="false"
+              >
+                <span class="star">☆</span>
+              </button>
+            </div>
+
+            <input
+              id="note-title"
+              class="note-title"
+              type="text"
+              placeholder="Título"
+              maxlength="200"
+            />
+            <input
+              id="note-tags"
+              class="note-tags"
+              type="text"
+              placeholder="Etiquetas separadas por comas (ej. trabajo, ideas)"
+            />
+            <textarea
+              id="note-content"
+              class="note-content"
+              placeholder="Escribe algo…"
+            ></textarea>
+
+            <div class="editor-footer">
+              <span id="note-meta" class="note-meta"></span>
+              <div class="editor-buttons">
+                <button id="btn-delete" class="btn btn-danger" type="button" disabled>
+                  Eliminar
+                </button>
+                <button id="btn-save" class="btn btn-primary" type="submit">
+                  Guardar
+                </button>
+              </div>
+            </div>
+          </form>
+        </main>
+      </div>
+
+      <div id="toast" class="toast" hidden></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "notes-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Notas fullstack sin backend: TypeScript + Vite + SQLite (WebAssembly) + IndexedDB, desplegada en GitHub Pages como PWA offline.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "icons": "node scripts/gen-icons.mjs"
+  },
+  "dependencies": {
+    "@sqlite.org/sqlite-wasm": "^3.50.1-build1",
+    "idb": "^8.0.3"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.2",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.0",
+    "vite-plugin-pwa": "^1.0.0"
+  }
+}
